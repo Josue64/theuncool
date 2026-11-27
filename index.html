@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Archivo — Notas, Cine, Música y Recortes</title>
+  <!-- Tipografías editoriales gratuitas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-paper: #f7f4eb;
+      --ink-main: #1c1b18;
+      --ink-muted: #5a564c;
+      --accent-red: #9e2a2b;
+      --border-line: #d6d0c0;
+      --card-bg: #fcfaf4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Cabecera estilo revista / fanzine */
+    header {
+      border-top: 4px solid var(--ink-main);
+      border-bottom: 1px solid var(--ink-main);
+      padding: 25px 0 20px 0;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .meta-top {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    h1.site-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .site-subtitle {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+    }
+
+    /* Navegación */
+    nav {
+      border-bottom: 2px solid var(--ink-main);
+      padding: 12px 0;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-main);
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Diseño de dos columnas: Principal + Barra lateral */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 45px;
+    }
+
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      h1.site-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    /* Artículos */
+    article {
+      margin-bottom: 45px;
+      padding-bottom: 35px;
+      border-bottom: 1px dashed var(--border-line);
+    }
+
+    .entry-meta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    article h2 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    article h2 a {
+      color: var(--ink-main);
+      text-decoration: none;
+    }
+
+    article h2 a:hover {
+      color: var(--accent-red);
+    }
+
+    .article-excerpt {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    /* Recuadro estilo recorte / foto de archivo */
+    .archive-clipping {
+      background: var(--card-bg);
+      border: 1px solid var(--border-line);
+      padding: 15px;
+      margin: 20px 0;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    }
+
+    .archive-clipping img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: contrast(1.03);
+      margin-bottom: 10px;
+    }
+
+    .caption {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .read-more {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink-main);
+      padding-bottom: 2px;
+    }
+
+    .read-more:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Barra lateral (Notas, Índice, Cronología) */
+    aside {
+      border-left: 1px solid var(--border-line);
+      padding-left: 30px;
+    }
+
+    @media (max-width: 768px) {
+      aside {
+        border-left: none;
+        padding-left: 0;
+        border-top: 2px solid var(--ink-main);
+        padding-top: 30px;
+      }
+    }
+
+    .sidebar-box {
+      margin-bottom: 35px;
+    }
+
+    .sidebar-title {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--ink-main);
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      border-bottom: 1px dotted var(--border-line);
+      padding-bottom: 8px;
+    }
+
+    .sidebar-list a {
+      text-decoration: none;
+      color: var(--ink-main);
+    }
+
+    .sidebar-list a:hover {
+      color: var(--accent-red);
+    }
+
+    .date-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* Pie de página */
+    footer {
+      border-top: 2px solid var(--ink-main);
+      margin-top: 50px;
+      padding: 25px 0;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- CABECERA -->
+    <header>
+      <div class="meta-top">Archivo Personal &bull; Edición Permanente &bull; Vol. I</div>
+      <h1 class="site-title">EL ARCHIVO</h1>
+      <p class="site-subtitle">Notas sobre cine, discos, libros, cuadernos y piezas sueltas.</p>
+    </header>
+
+    <!-- MENÚ DE SECCIONES -->
+    <nav>
+      <a href="#inicio">Portada</a>
+      <a href="#cine">Cine</a>
+      <a href="#musica">Discos &amp; Cintas</a>
+      <a href="#ensayos">Ensayos</a>
+      <a href="#cronologia">Cronología</a>
+      <a href="#acerca">Acerca de</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-grid">
+      
+      <!-- COLUMNA IZQUIERDA: ARTÍCULOS Y ENTRADAS -->
+      <main>
+        
+        <!-- Entrada Destacada 1 -->
+        <article>
+          <span class="entry-meta">Cine &bull; 26 de noviembre, 2026</span>
+          <h2><a href="#">Notas al margen sobre la memoria y los fragmentos</a></h2>
+          <p class="article-excerpt">
+            Hay películas y discos que no se entienden de golpe, sino como una colección de escenas sueltas que vuelven años después. Este espacio nace para reunir esos apuntes, ediciones físicas, libretos y reseñas sin prisa algorítmica.
+          </p>
+
+          <!-- Ejemplo de bloque tipo recorte o fotografía -->
+          <div class="archive-clipping">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="Proyector y cinta cinematográfica">
+            <div class="caption">FIG. 01 — Fotograma de referencia y notas de producción del archivo físico.</div>
+          </div>
+
+          <a href="#" class="read-more">Leer entrada completa &rarr;</a>
+        </article>
+
+        <!-- Entrada 2 -->
+        <article>
+          <span class="entry-meta">Discos &amp; Cintas &bull; 18 de noviembre, 2026</span>
+          <h2><a href="#">El ritual del libreto: por qué seguimos guardando ediciones físicas</a></h2>
+          <p class="article-excerpt">
+            Abrir un CD, revisar los créditos de grabación, el papel del inserto y las notas del productor revela una historia paralela que el streaming borró por completo. Un recorrido por las piezas clave de la colección.
+          </p>
+          <a href="#" class="read-more">Leer entrada completa &rarr;</a>
+        </article>
+
+        <!-- Entrada 3 -->
+        <article>
+          <span class="entry-meta">Ensayos &bull; 04 de noviembre, 2026</span>
+          <h2><a href="#">Cuadernos de campo: apuntes sobre el oficio y la atención</a></h2>
+          <p class="article-excerpt">
+            Reflexiones sobre el trabajo paciente, la observación cotidiana y la construcción de un archivo propio donde cada objeto tiene un contexto y una fecha exacta.
+          </p>
+          <a href="#" class="read-more">Leer entrada completa &rarr;</a>
+        </article>
+
+      </main>
+
+      <!-- COLUMNA DERECHA: ÍNDICE Y FICHAS -->
+      <aside>
+        
+        <!-- Sobre el archivo -->
+        <div class="sidebar-box">
+          <h3 class="sidebar-title">Sobre este sitio</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-muted);">
+            Un repositorio personal inspirado en los viejos fanzines y archivos editoriales. Sin anuncios, sin rastreadores, alojado de forma estática.
+          </p>
+        </div>
+
+        <!-- Índice Temático / Cronológico -->
+        <div class="sidebar-box">
+          <h3 class="sidebar-title">Índice del Archivo</h3>
+          <ul class="sidebar-list">
+            <li>
+              <span class="date-tag">COLECCIÓN 01</span>
+              <a href="#">Filmografía comentada y ediciones</a>
+            </li>
+            <li>
+              <span class="date-tag">COLECCIÓN 02</span>
+              <a href="#">Discografía, cassettes y prensa</a>
+            </li>
+            <li>
+              <span class="date-tag">COLECCIÓN 03</span>
+              <a href="#">Filosofía, lecturas y traducciones</a>
+            </li>
+            <li>
+              <span class="date-tag">COLECCIÓN 04</span>
+              <a href="#">Bitácora y efemérides</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Últimas piezas añadidas -->
+        <div class="sidebar-box">
+          <h3 class="sidebar-title">Piezas Recientes</h3>
+          <ul class="sidebar-list">
+            <li>
+              <span class="date-tag">NOV 2026</span>
+              <a href="#">Ficha #042 — Ediciones japonesas y obi strips</a>
+            </li>
+            <li>
+              <span class="date-tag">OCT 2026</span>
+              <a href="#">Ficha #041 — Bandas sonoras esenciales</a>
+            </li>
+            <li>
+              <span class="date-tag">SEP 2026</span>
+              <a href="#">Ficha #040 — Notas sobre cine independiente</a>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <p>Archivo Digital Personal &bull; Construido en HTML/CSS puro &bull; Alojado en GitHub Pages</p>
+    </footer>
+  </div>
+
+</body>
+</html>
